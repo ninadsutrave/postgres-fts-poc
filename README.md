@@ -36,8 +36,73 @@ For most applications with **<100K products**, you don't need Elasticsearch!
 ## 🚀 Quick Start
 
 ### Prerequisites
-- **PostgreSQL 14+** installed and running
-- **psql** command-line tool
+
+#### Required Software
+
+**For Local Setup (`setup-local.sh`):**
+- ✅ **PostgreSQL 14+** installed and running
+- ✅ **PostgreSQL client tools**: `psql`, `createdb`, `dropdb`
+- ✅ **bash 3.2+** or compatible shell (zsh, dash)
+
+**For Docker Setup (`setup-docker.sh`):**
+- ✅ **Docker 20.10+** or Docker Desktop
+- ✅ **Docker Compose** (plugin v2 or standalone v1)
+- ✅ **bash 3.2+** or compatible shell
+
+#### Supported Operating Systems
+
+**macOS:**
+- ✅ **Intel (x86_64)**: macOS 10.14+ (Mojave and later)
+- ✅ **Apple Silicon (ARM64)**: macOS 11+ (Big Sur and later) - M1, M2, M3, M4
+- 📦 **Package Manager**: Homebrew
+- 🔧 **Install**: `brew install postgresql@14 && brew services start postgresql@14`
+
+**Linux Distributions:**
+- ✅ **Ubuntu**: 18.04+ (x86_64, ARM64, ARMv7)
+- ✅ **Debian**: 10+ (x86_64, ARM64, ARMv7)
+- ✅ **Fedora**: 32+ (x86_64, ARM64)
+- ✅ **RHEL/CentOS**: 8+ (x86_64, ARM64)
+- ✅ **Arch Linux**: Latest (x86_64, ARM64)
+- ✅ **Manjaro**: Latest (x86_64, ARM64)
+- ✅ **openSUSE**: 15+ (x86_64, ARM64)
+- ✅ **SLES**: 15+ (x86_64, ARM64)
+
+**Installation Examples:**
+```bash
+# Ubuntu/Debian
+sudo apt-get install postgresql-14 postgresql-contrib-14
+sudo systemctl start postgresql
+
+# Fedora/RHEL/CentOS
+sudo dnf install postgresql14-server postgresql14-contrib
+sudo systemctl start postgresql-14
+
+# Arch Linux/Manjaro
+sudo pacman -S postgresql
+sudo systemctl start postgresql
+```
+
+#### Verification
+
+**Check PostgreSQL is installed:**
+```bash
+psql --version  # Should show PostgreSQL 14.0 or higher
+```
+
+**Check PostgreSQL is running:**
+```bash
+psql -l  # Should list databases without errors
+# Or
+pg_isready  # Should return "accepting connections"
+```
+
+**Check Docker (for Docker setup):**
+```bash
+docker --version  # Should show Docker 20.10+
+docker compose version  # Should show Docker Compose version
+```
+
+> 📖 **Detailed System Support**: See [Supported Systems Guide](./docs/SUPPORTED_SYSTEMS.md) for complete compatibility matrix, troubleshooting, and platform-specific instructions.
 
 ### One-Command Setup
 
@@ -115,6 +180,7 @@ postgres-search-poc/
 
 - 📖 [Docker Setup Guide](./docs/DOCKER.md)
 - 📊 [Detailed Benchmarks](./docs/TEST_RESULTS.md)
+- 💻 [Supported Systems](./docs/SUPPORTED_SYSTEMS.md) - macOS (Intel/Apple Silicon), Linux distributions
 - 🔍 [PostgreSQL Full-Text Search Docs](https://www.postgresql.org/docs/current/textsearch.html)
 
 ## 🎯 Use Cases

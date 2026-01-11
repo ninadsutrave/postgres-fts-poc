@@ -4,8 +4,41 @@
 -- This file contains all database schema, seed data, and search function setup
 -- Used by setup-local.sh and setup-docker.sh
 -- ============================================================================
+-- NOTE: Database should be created before running this migration
+--       Use: CREATE DATABASE search_poc;
+-- ============================================================================
 
--- Enable extensions
+-- ============================================================================
+-- DROP EXISTING OBJECTS (for clean reinstall)
+-- ============================================================================
+
+-- Drop function first (depends on materialized view)
+DROP FUNCTION IF EXISTS search_products_poc(TEXT, INTEGER) CASCADE;
+
+-- Drop materialized view and its indexes
+DROP MATERIALIZED VIEW IF EXISTS product_search_mv CASCADE;
+
+-- Drop tables (CASCADE will drop dependent objects like indexes, foreign keys)
+DROP TABLE IF EXISTS product_reviews CASCADE;
+DROP TABLE IF EXISTS product_variants CASCADE;
+DROP TABLE IF EXISTS products CASCADE;
+DROP TABLE IF EXISTS venues CASCADE;
+DROP TABLE IF EXISTS categories CASCADE;
+
+-- Drop extensions (optional - comment out if you want to keep them)
+-- DROP EXTENSION IF EXISTS pg_trgm CASCADE;
+-- DROP EXTENSION IF EXISTS pg_prewarm CASCADE;
+
+-- ============================================================================
+-- CREATE DATABASE (uncomment if running manually)
+-- ============================================================================
+-- CREATE DATABASE search_poc;
+-- \c search_poc
+
+-- ============================================================================
+-- ENABLE EXTENSIONS
+-- ============================================================================
+
 CREATE EXTENSION IF NOT EXISTS pg_trgm;
 CREATE EXTENSION IF NOT EXISTS pg_prewarm;
 
